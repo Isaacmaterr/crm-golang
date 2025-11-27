@@ -1,0 +1,65 @@
+version: "3.9"
+services:
+  app:
+    container_name: go-dev
+    ports:
+      - 8080:8080
+    build:
+      dockerfile: ./api/Dockerfile
+      context: .
+      target: dev
+    environment:
+      - JWT_SECRET=260a2a54-69f7-4898-b42c-4e75d4ae1dbf
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./api:/opt/app/api
+    networks:
+      - go-network
+
+  react-app:
+    build:
+      context: ./crm
+      dockerfile: Dockerfile
+    container_name: react-dev-container
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./crm/src:/app/src  # ✅ Apenas src para hot reload
+      - ./crm/public:/app/public  # ✅ Apenas public se necessário
+      # - /app/node_modules  # ✅ Já está protegido pelo contexto
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - REACT_APP_API_URL=http://localhost:8080
+      - WDS_SOCKET_PORT=0
+    stdin_open: true  # ✅ Mantém STDIN aberto
+    tty: true  # ✅ Aloca pseudo-TTY
+    networks:
+      - go-network
+
+
+  mysql:
+    container_name: go-mysql
+    image: mysql:9.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - 3306:3306
+    networks:
+      - go-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  dbdata:
+    driver: local
+networks:
+  go-network:
+    driver: bridge

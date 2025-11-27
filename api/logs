@@ -1,0 +1,55 @@
+{"level":"INFO","ts":"2025-11-21T01:56:17.493Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T01:57:45.392Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T01:59:37.930Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T02:01:29.454Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T02:02:26.402Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T02:06:47.341Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T02:08:43.037Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T11:42:53.042Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T11:43:08.487Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T11:43:08.488Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T11:43:10.019Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T11:43:23.988Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T11:43:23.989Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T11:43:25.191Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T11:57:21.970Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T11:57:21.971Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T11:57:22.414Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T12:05:39.463Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T12:05:39.463Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T12:05:39.692Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T12:09:01.430Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T12:09:01.431Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T12:09:01.717Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T12:10:01.427Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T12:10:01.427Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T12:10:03.002Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-21T12:39:28.319Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-21T12:39:28.319Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-21T12:39:30.233Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"ERROR","ts":"2025-11-21T12:49:41.893Z","caller":"user_handler/user_controller.go:114","msg":"erro ao atualizar usuário: Error 1054 (42S22): Unknown column 'activated' in 'field list'"}
+{"level":"ERROR","ts":"2025-11-21T12:50:18.718Z","caller":"user_handler/user_controller.go:114","msg":"erro ao atualizar usuário: Error 1054 (42S22): Unknown column 'activated' in 'field list'"}
+{"level":"INFO","ts":"2025-11-25T01:12:10.111Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T22:02:18.222Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:02:58.875Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:09:02.282Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:09:02.283Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:09:05.352Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:11:50.774Z","caller":"api/main.go:94","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:11:50.775Z","caller":"api/main.go:88","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:11:52.461Z","caller":"api/main.go:87","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:11:55.775Z","caller":"api/main.go:97","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:11:55.775Z","caller":"api/main.go:91","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:11:56.911Z","caller":"api/main.go:88","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:15:10.764Z","caller":"api/main.go:98","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:15:10.765Z","caller":"api/main.go:92","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:15:12.458Z","caller":"api/main.go:92","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:16:11.760Z","caller":"api/main.go:102","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:16:11.761Z","caller":"api/main.go:96","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:17:49.425Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:29:05.225Z","caller":"api/main.go:94","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:29:05.225Z","caller":"api/main.go:88","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:29:06.936Z","caller":"api/main.go:74","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-26T23:29:24.226Z","caller":"api/main.go:84","msg":"Shutting down server gracefully"}
+{"level":"INFO","ts":"2025-11-26T23:29:24.226Z","caller":"api/main.go:78","msg":"Falha ao iniciar o servidor:http: Server closed"}
+{"level":"INFO","ts":"2025-11-26T23:29:25.524Z","caller":"api/main.go:84","msg":"Starting HTTP server"}

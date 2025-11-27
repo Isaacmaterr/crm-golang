@@ -1,0 +1,12 @@
+root = "."
+tmp_dir = "tmp"
+[build]
+  cmd = "go build -o ./tmp/api cmd/api/main.go"
+  bin = "./tmp/api"
+  full_bin = "./tmp/api"
+  kill_delay = 5
+  send_interrupt = true
+  poll = true
+[watcher]
+  include = ["."]
+  exclude = ["tmp", "vendor"]
