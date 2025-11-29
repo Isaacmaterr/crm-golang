@@ -3,17 +3,18 @@ CREATE DATABASE IF NOT EXISTS crm_go;
 USE crm_go;
 
 -- Tabela de usuários
-CREATE IF NOT EXISTS TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     nick VARCHAR(100),
+    activated  INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 -- Tabela de produtos
-CREATE IF NOT EXISTS TABLE products (
+CREATE TABLE IF NOT EXISTS products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT,
@@ -33,7 +34,7 @@ CREATE IF NOT EXISTS TABLE products (
 );
 
 -- Tabela de clientes
-CREATE IF NOT EXISTS TABLE clients (
+CREATE TABLE IF NOT EXISTS clients (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100),
@@ -43,7 +44,7 @@ CREATE IF NOT EXISTS TABLE clients (
 );
 
 -- Tabela de serviços
-CREATE IF NOT EXISTS TABLE services (
+CREATE TABLE IF NOT EXISTS services (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT,
@@ -56,7 +57,7 @@ CREATE IF NOT EXISTS TABLE services (
 );
 
 -- Tabela de produtos utilizados em serviços
-CREATE IF NOT EXISTS TABLE service_products (
+CREATE TABLE IF NOT EXISTS service_products (
     id INT AUTO_INCREMENT PRIMARY KEY,
     service_id INT NOT NULL,
     product_id INT NOT NULL,
@@ -71,7 +72,7 @@ CREATE IF NOT EXISTS TABLE service_products (
 );
 
 -- Tabela de agendamentos
-CREATE IF NOT EXISTS TABLE appointments (
+CREATE TABLE IF NOT EXISTS appointments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     client_id INT NOT NULL,
     service_id INT NOT NULL,
