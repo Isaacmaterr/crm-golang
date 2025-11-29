@@ -20,7 +20,7 @@ type Config struct {
 
 func NewConfig() *Config {
 	if err := godotenv.Load(); err != nil {
-		log.Fatal("No existe aquivo .env")
+		log.Print(".env")
 	}
 
 	config := &Config{

@@ -131,3 +131,4 @@
 {"level":"INFO","ts":"2025-11-29T15:29:27.602Z","caller":"api/main.go:94","msg":"Shutting down server gracefully"}
 {"level":"INFO","ts":"2025-11-29T15:29:27.603Z","caller":"api/main.go:88","msg":"Falha ao iniciar o servidor:http: Server closed"}
 {"level":"INFO","ts":"2025-11-29T15:29:29.382Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2025-11-29T16:17:13.204Z","caller":"api/main.go:84","msg":"Starting HTTP server"}

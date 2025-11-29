@@ -102,5 +102,5 @@ CREATE INDEX idx_products_category ON products(category);
 CREATE INDEX idx_services_category ON services(category);
 
 -- Inserir dados iniciais de exemplo
-INSERT INTO `crm_go`.`users` (`username`, `password`, `nick`, `activated`) VALUES ('teste123', '$2a$14$t1o1.SC0AePOKMhL0hIfDufvClhMED7hflXh5OMn/sqo7TQ5aIAJm', 'teste', '1');
+INSERT INTO `crm_go`.`users` (`username`, `password`, `nick`, `activated`) VALUES ('teste1234', '$2a$14$3Yo3NuinMvS5ljDBIyLuNel0voxq4yBR5O8I.Kw/2oo4rVpvH6P2q', 'teste', '1');
 -- Senha: teste123 (bcrypt)
