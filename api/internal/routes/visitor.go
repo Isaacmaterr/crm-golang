@@ -32,6 +32,6 @@ func (routeVisitor *RouteVisitor) InitVisitorRoutes() {
 			"message": "pong kong",
 		})
 	})
-	app.POST("/new/user", routeVisitor.UserController.CreateUser)
+
 	app.POST("/login", routeVisitor.UserController.Login)
 }

@@ -1,0 +1,105 @@
+-- Criar banco de dados
+CREATE DATABASE IF NOT EXISTS crm_go;
+USE crm_go;
+
+-- Tabela de usuários
+CREATE IF NOT EXISTS TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nick VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Tabela de produtos
+CREATE IF NOT EXISTS TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    category ENUM('Hair', 'Skin', 'Nail', 'Makeup', 'Others') NOT NULL,
+    brand VARCHAR(50),
+    stock_quantity DECIMAL(10,2) NOT NULL DEFAULT 0,
+    minimum_quantity DECIMAL(10,2) NOT NULL DEFAULT 1,
+    unit_of_measure ENUM('unit', 'ml', 'g', 'kg', 'l') DEFAULT 'unit',
+    unit_cost DECIMAL(10,2) NOT NULL,
+    sale_price DECIMAL(10,2),
+    profit_margin DECIMAL(5,2),
+    supplier VARCHAR(100),
+    expiry_date DATE,
+    active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Tabela de clientes
+CREATE IF NOT EXISTS TABLE clients (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Tabela de serviços
+CREATE IF NOT EXISTS TABLE services (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    category ENUM('Hair', 'Skin', 'Nail', 'Makeup', 'Other') NOT NULL,
+    duration_minutes INT NOT NULL DEFAULT 60,
+    base_price DECIMAL(10,2) NOT NULL,
+    active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Tabela de produtos utilizados em serviços
+CREATE IF NOT EXISTS TABLE service_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    service_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity_used DECIMAL(10,2) NOT NULL,
+    unit_cost_at_time DECIMAL(10,2),
+    sale_price_at_time DECIMAL(10,2),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id),
+    UNIQUE KEY unique_service_product (service_id, product_id)
+);
+
+-- Tabela de agendamentos
+CREATE IF NOT EXISTS TABLE appointments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    service_id INT NOT NULL,
+    appointment_date DATE NOT NULL,
+    appointment_time TIME NOT NULL,
+    appointment_datetime DATETIME NOT NULL,
+    duration_minutes INT NOT NULL DEFAULT 60,
+    status ENUM('Scheduled', 'Confirmed', 'In Progress', 'Completed', 'Cancelled', 'No Show') DEFAULT 'Scheduled',
+    total_amount DECIMAL(10,2) DEFAULT 0,
+    amount_paid DECIMAL(10,2) DEFAULT 0,
+    payment_status ENUM('Pending', 'Paid', 'Partial', 'Refunded') DEFAULT 'Pending',
+    payment_method ENUM('Cash', 'Credit Card', 'Debit Card', 'PIX', 'Transfer', 'Other'),
+    notes TEXT,
+    cancellation_reason TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (client_id) REFERENCES clients(id),
+    FOREIGN KEY (service_id) REFERENCES services(id)
+);
+
+-- Índices para melhor performance
+CREATE INDEX idx_appointments_date ON appointments(appointment_date);
+CREATE INDEX idx_appointments_datetime ON appointments(appointment_datetime);
+CREATE INDEX idx_appointments_status ON appointments(status);
+CREATE INDEX idx_clients_name ON clients(name);
+CREATE INDEX idx_products_category ON products(category);
+CREATE INDEX idx_services_category ON services(category);
+
+-- Inserir dados iniciais de exemplo
+INSERT INTO `crm_go`.`users` (`username`, `password`, `nick`, `activated`) VALUES ('teste123', '$2a$14$t1o1.SC0AePOKMhL0hIfDufvClhMED7hflXh5OMn/sqo7TQ5aIAJm', 'teste', '1');
+-- Senha: teste123 (bcrypt)

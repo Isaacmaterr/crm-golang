@@ -28,7 +28,11 @@ func (userRp *UserRepository) Insert(user models.User) (int64, error) {
 }
 
 func (userRp *UserRepository) SearchUserByUsername(username string) *sql.Row {
-	return userRp.db.QueryRow("select id,username,password,nick from `users` where username = ?", username)
+	return userRp.db.QueryRow("select id,username,password,nick from `users` where activated=1 and username = ?", username)
+}
+
+func (userRp *UserRepository) SearchUserById(id int) *sql.Row {
+	return userRp.db.QueryRow("select id,username,nick,activated from `users` where id = ?", id)
 }
 
 func (userRp *UserRepository) UpdateUserNickAndActive(id int, nick string, activated int) error {
@@ -57,7 +61,7 @@ func (userRp *UserRepository) ListUser(page, pageSize int) (*sql.Rows, int, erro
 
 	// Query principal com paginação
 	query := `
-        SELECT id, nick 
+        SELECT id, nick , activated
         FROM users 
         ORDER BY id DESC 
         LIMIT ? OFFSET ?`

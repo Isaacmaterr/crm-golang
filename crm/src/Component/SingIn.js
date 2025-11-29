@@ -34,8 +34,8 @@ function SingIn() {
 
   return (
     <>
-      <div class="bg-white dark:bg-gray-950 scheme-light dark:scheme-dark">
-        <div class="min-h-screen flex flex-col">
+      <div className="bg-white dark:bg-gray-950 scheme-light dark:scheme-dark">
+        <div className="min-h-screen flex flex-col">
           <div className="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
             <div className="sm:mx-auto sm:w-full sm:max-w-sm">
               <img

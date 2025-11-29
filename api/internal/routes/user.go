@@ -35,4 +35,6 @@ func (userRoutes *UserRoutes) InitUserRoutes() {
 	appLogado.Use(userRoutes.AuthMiddleware.AuthMiddlewareLogin())
 	appLogado.POST("/user/list", userRoutes.userController.ListUser)
 	appLogado.POST("/user/updated/:id", userRoutes.userController.UpdateUser)
+	appLogado.POST("/user/created", userRoutes.userController.CreateUser)
+	appLogado.GET("/user/get/:id", userRoutes.userController.GetUser)
 }

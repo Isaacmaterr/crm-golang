@@ -10,9 +10,6 @@ function classNames(...classes) {
 
 const navigation = [
     { name: 'Dashboard', href: '#', current: true },
-    { name: 'Team', href: '#', current: false },
-    { name: 'Projects', href: '#', current: false },
-    { name: 'Calendar', href: '#', current: false },
 ];
 
 const userNavigation = [
@@ -28,16 +25,17 @@ const user = {
 };
 
 function Dashboard() {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
     const logout = () => {
         localStorage.removeItem('token');
- navigate('/');    }
+        navigate('/');
+    }
 
     return (
         <>
-            <div class="bg-white dark:bg-gray-950 scheme-light dark:scheme-dark">
-                <div class="min-h-screen flex flex-col">
+            <div className="bg-white dark:bg-gray-950 scheme-light dark:scheme-dark">
+                <div className="min-h-screen flex flex-col">
                     <div className="min-h-full">
                         <Disclosure as="nav" className="bg-gray-800/50">
                             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -180,7 +178,9 @@ function Dashboard() {
 
                         <header className="relative bg-gray-800 after:pointer-events-none after:absolute after:inset-x-0 after:inset-y-0 after:border-y after:border-white/10">
                             <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                                <h1 className="text-3xl font-bold tracking-tight text-white">Dashboard</h1>
+                                <div className="flex items-center justify-between">
+                                    <h1 className="text-3xl font-bold tracking-tight text-white">Usuarios</h1>
+                                </div>
                             </div>
                         </header>
                         <main>

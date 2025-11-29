@@ -58,9 +58,19 @@ func (userController *UserController) createToken(id string) (string, error) {
 }
 
 func (userController *UserController) CreateUser(ctx *gin.Context) {
-
+	var validation validations.UserCreated
+	err := ctx.ShouldBindJSON(&validation)
+	if err != nil {
+		ctx.JSON(http.StatusUnprocessableEntity, gin.H{
+			"ok":     false,
+			"error":  err.Error(),
+			"status": "failed"})
+		return
+	}
 	var user models.User
-	ctx.BindJSON(&user)
+	user.Nick = validation.Nick
+	user.Username = validation.Username
+	user.Password = validation.Password
 	hashpassword, _ := HashPassword(user.Password)
 	user.Password = hashpassword
 
@@ -71,6 +81,7 @@ func (userController *UserController) CreateUser(ctx *gin.Context) {
 	}
 
 	ctx.JSON(http.StatusOK, gin.H{
+		"ok":     true,
 		"id":     id,
 		"status": "success",
 	})
@@ -88,7 +99,7 @@ func (userController *UserController) ListUser(ctx *gin.Context) {
 	}
 	for rows.Next() {
 		var user models.User
-		err := rows.Scan(&user.ID, &user.Nick)
+		err := rows.Scan(&user.ID, &user.Nick, &user.Activated)
 		if err != nil {
 			log.Println(err.Error())
 		}
@@ -102,18 +113,30 @@ func (userController *UserController) ListUser(ctx *gin.Context) {
 	})
 }
 
+func (userController *UserController) GetUser(ctx *gin.Context) {
+	userIdParam := ctx.Param("id")
+	userId, _ := strconv.Atoi(userIdParam)
+	row := userController.UserRepo.SearchUserById(userId)
+	var user models.User
+	row.Scan(&user.ID, &user.Username, &user.Nick, &user.Activated)
+	ctx.JSON(http.StatusOK, gin.H{
+		"user": user,
+	})
+}
+
 func (userController *UserController) UpdateUser(ctx *gin.Context) {
 	var validation validations.UserUpdated
 	userIdParam := ctx.Param("id")
 	userId, _ := strconv.Atoi(userIdParam)
 	ctx.ShouldBindJSON(&validation)
 	log.Println(validation)
-	err := userController.UserRepo.UpdateUserNickAndActive(userId, validation.Nick, validation.Active)
+	err := userController.UserRepo.UpdateUserNickAndActive(userId, validation.Nick, validation.Activated)
 	if err != nil {
 
 		userController.logger.Error(err.Error())
 	}
 	ctx.JSON(http.StatusOK, gin.H{
+		"ok":     true,
 		"status": "success",
 	})
 }
@@ -145,7 +168,7 @@ func (userController *UserController) Login(ctx *gin.Context) {
 	token, err := userController.createToken(userAuth.ID)
 
 	ctx.JSON(http.StatusOK, gin.H{
-		"code":    http.StatusOK,
-		"message": token,
+		"code":  http.StatusOK,
+		"token": token,
 	})
 }

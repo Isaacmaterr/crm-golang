@@ -13,7 +13,7 @@ api.defaults.headers.common['Referrer-Policy'] = 'no-referrer-when-downgrade';
 api.interceptors.request.use(
 
     (config) => {
-        console.log(config);
+        
         if (config.url !== '/login') {
             // Você pode adicionar tokens de autenticação aqui
             const token = localStorage.getItem('token');
@@ -23,6 +23,7 @@ api.interceptors.request.use(
                 config.headers.Authorization = `Bearer ${token}`;
             }
         }
+        console.log(config);
         return config;
     },
     (error) => {

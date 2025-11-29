@@ -1,9 +1,10 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Login from "./Pages/Login";
 import Dashboard from './Pages/Dashboard';
-import Form from './Pages/Products/Form';
-import List from './Pages/Products/List';
+import Form from './Pages/User/Form';
+import List from './Pages/User/List';
 import ProtectedRoute from './Component/ProtectedRoute';
+import FormEdit from './Pages/User/FormEdit';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         >
           <Route index element={<List />} />
           <Route path="cadastro" element={<Form />} />
+          <Route path="updated/:id" element={<FormEdit />} />
         </Route>
       </Routes>
     </Router>
