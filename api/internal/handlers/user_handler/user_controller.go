@@ -57,6 +57,15 @@ func (userController *UserController) createToken(id string) (string, error) {
 	return tokenString, nil
 }
 
+// @Summary      Criar usuário
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        body body validations.UserCreated true "Dados do usuário"
+// @Success      200 {object} map[string]interface{}
+// @Failure      422 {object} map[string]interface{}
+// @Router       /logado/user/created [post]
 func (userController *UserController) CreateUser(ctx *gin.Context) {
 	var validation validations.UserCreated
 	err := ctx.ShouldBindJSON(&validation)
@@ -87,6 +96,14 @@ func (userController *UserController) CreateUser(ctx *gin.Context) {
 	})
 }
 
+// @Summary      Listar usuários
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        body body validations.UserList true "Paginação"
+// @Success      200 {object} map[string]interface{}
+// @Router       /logado/user/list [post]
 func (userController *UserController) ListUser(ctx *gin.Context) {
 	var validation validations.UserList
 	var users []models.User
@@ -113,6 +130,13 @@ func (userController *UserController) ListUser(ctx *gin.Context) {
 	})
 }
 
+// @Summary      Buscar usuário por ID
+// @Tags         users
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id path int true "ID do usuário"
+// @Success      200 {object} map[string]interface{}
+// @Router       /logado/user/get/{id} [get]
 func (userController *UserController) GetUser(ctx *gin.Context) {
 	userIdParam := ctx.Param("id")
 	userId, _ := strconv.Atoi(userIdParam)
@@ -124,6 +148,15 @@ func (userController *UserController) GetUser(ctx *gin.Context) {
 	})
 }
 
+// @Summary      Atualizar usuário
+// @Tags         users
+// @Accept       json
+// @Produce      json
+// @Security     BearerAuth
+// @Param        id path int true "ID do usuário"
+// @Param        body body validations.UserUpdated true "Dados para atualização"
+// @Success      200 {object} map[string]interface{}
+// @Router       /logado/user/updated/{id} [post]
 func (userController *UserController) UpdateUser(ctx *gin.Context) {
 	var validation validations.UserUpdated
 	userIdParam := ctx.Param("id")
@@ -141,6 +174,14 @@ func (userController *UserController) UpdateUser(ctx *gin.Context) {
 	})
 }
 
+// @Summary      Login
+// @Tags         auth
+// @Accept       json
+// @Produce      json
+// @Param        body body models.User true "Credenciais"
+// @Success      200 {object} map[string]interface{}
+// @Failure      401 {object} map[string]interface{}
+// @Router       /login [post]
 func (userController *UserController) Login(ctx *gin.Context) {
 
 	var user models.User

@@ -1,0 +1,867 @@
+basePath: /
+definitions:
+  models.User:
+    properties:
+      activated:
+        type: integer
+      id:
+        type: string
+      nick:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  validations.ClientCreated:
+    properties:
+      email:
+        type: string
+      name:
+        minLength: 1
+        type: string
+      phone:
+        type: string
+    required:
+    - name
+    type: object
+  validations.ClientUpdated:
+    properties:
+      email:
+        type: string
+      name:
+        minLength: 1
+        type: string
+      phone:
+        type: string
+    required:
+    - name
+    type: object
+  validations.ProductCreated:
+    properties:
+      active:
+        type: boolean
+      brand:
+        type: string
+      category:
+        enum:
+        - Hair
+        - Skin
+        - Nail
+        - Makeup
+        - Others
+        type: string
+      description:
+        type: string
+      expiry_date:
+        type: string
+      minimum_quantity:
+        type: number
+      name:
+        minLength: 1
+        type: string
+      profit_margin:
+        type: number
+      sale_price:
+        type: number
+      stock_quantity:
+        type: number
+      supplier:
+        type: string
+      unit_cost:
+        type: number
+      unit_of_measure:
+        enum:
+        - unit
+        - ml
+        - g
+        - kg
+        - l
+        type: string
+    required:
+    - category
+    - name
+    - unit_cost
+    type: object
+  validations.ProductUpdated:
+    properties:
+      active:
+        type: boolean
+      brand:
+        type: string
+      category:
+        enum:
+        - Hair
+        - Skin
+        - Nail
+        - Makeup
+        - Others
+        type: string
+      description:
+        type: string
+      expiry_date:
+        type: string
+      minimum_quantity:
+        type: number
+      name:
+        minLength: 1
+        type: string
+      profit_margin:
+        type: number
+      sale_price:
+        type: number
+      stock_quantity:
+        type: number
+      supplier:
+        type: string
+      unit_cost:
+        type: number
+      unit_of_measure:
+        enum:
+        - unit
+        - ml
+        - g
+        - kg
+        - l
+        type: string
+    required:
+    - category
+    - name
+    - unit_cost
+    type: object
+  validations.ServiceCreated:
+    properties:
+      active:
+        type: boolean
+      base_price:
+        type: number
+      category:
+        enum:
+        - Hair
+        - Skin
+        - Nail
+        - Makeup
+        - Other
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        minimum: 1
+        type: integer
+      name:
+        minLength: 1
+        type: string
+    required:
+    - base_price
+    - category
+    - duration_minutes
+    - name
+    type: object
+  validations.ServiceProductAdd:
+    properties:
+      product_id:
+        type: integer
+      quantity_used:
+        type: number
+      sale_price_at_time:
+        type: number
+      unit_cost_at_time:
+        type: number
+    required:
+    - product_id
+    - quantity_used
+    type: object
+  validations.ServiceUpdated:
+    properties:
+      active:
+        type: boolean
+      base_price:
+        type: number
+      category:
+        enum:
+        - Hair
+        - Skin
+        - Nail
+        - Makeup
+        - Other
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        minimum: 1
+        type: integer
+      name:
+        minLength: 1
+        type: string
+    required:
+    - base_price
+    - category
+    - duration_minutes
+    - name
+    type: object
+  validations.UserCreated:
+    properties:
+      nick:
+        minLength: 5
+        type: string
+      password:
+        minLength: 5
+        type: string
+      username:
+        minLength: 5
+        type: string
+    required:
+    - nick
+    - password
+    - username
+    type: object
+  validations.UserList:
+    properties:
+      page:
+        minimum: 1
+        type: integer
+      page_size:
+        minimum: 1
+        type: integer
+    required:
+    - page
+    - page_size
+    type: object
+  validations.UserUpdated:
+    properties:
+      activated:
+        minimum: 1
+        type: integer
+      nick:
+        minLength: 1
+        type: string
+    required:
+    - activated
+    - nick
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API de gerenciamento de usuários, clientes, produtos, serviços e produtos
+    utilizados em serviços.
+  title: CRM API
+  version: "1.0"
+paths:
+  /logado/client/created:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados do cliente
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ClientCreated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Criar cliente
+      tags:
+      - clients
+  /logado/client/delete/{id}:
+    delete:
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Deletar cliente
+      tags:
+      - clients
+  /logado/client/get/{id}:
+    get:
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Buscar cliente por ID
+      tags:
+      - clients
+  /logado/client/list:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar clientes
+      tags:
+      - clients
+  /logado/client/updated/{id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ClientUpdated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Atualizar cliente
+      tags:
+      - clients
+  /logado/product/created:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados do produto
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ProductCreated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Criar produto
+      tags:
+      - products
+  /logado/product/delete/{id}:
+    delete:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Deletar produto
+      tags:
+      - products
+  /logado/product/get/{id}:
+    get:
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Buscar produto por ID
+      tags:
+      - products
+  /logado/product/list:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar produtos
+      tags:
+      - products
+  /logado/product/updated/{id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do produto
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ProductUpdated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Atualizar produto
+      tags:
+      - products
+  /logado/service-product/{service_id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do serviço
+        in: path
+        name: service_id
+        required: true
+        type: integer
+      - description: Dados do produto
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ServiceProductAdd'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Adicionar produto ao serviço
+      tags:
+      - service-products
+  /logado/service-product/{service_id}/{product_id}:
+    delete:
+      parameters:
+      - description: ID do serviço
+        in: path
+        name: service_id
+        required: true
+        type: integer
+      - description: ID do produto
+        in: path
+        name: product_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Remover produto do serviço
+      tags:
+      - service-products
+  /logado/service/created:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados do serviço
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ServiceCreated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Criar serviço
+      tags:
+      - services
+  /logado/service/delete/{id}:
+    delete:
+      parameters:
+      - description: ID do serviço
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Deletar serviço
+      tags:
+      - services
+  /logado/service/get/{id}:
+    get:
+      parameters:
+      - description: ID do serviço
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Buscar serviço por ID
+      tags:
+      - services
+  /logado/service/list:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar serviços
+      tags:
+      - services
+  /logado/service/updated/{id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do serviço
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.ServiceUpdated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Atualizar serviço
+      tags:
+      - services
+  /logado/user/created:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados do usuário
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserCreated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Criar usuário
+      tags:
+      - users
+  /logado/user/get/{id}:
+    get:
+      parameters:
+      - description: ID do usuário
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Buscar usuário por ID
+      tags:
+      - users
+  /logado/user/list:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar usuários
+      tags:
+      - users
+  /logado/user/updated/{id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do usuário
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/validations.UserUpdated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Atualizar usuário
+      tags:
+      - users
+  /login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Credenciais
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/models.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Login
+      tags:
+      - auth
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

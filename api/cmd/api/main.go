@@ -1,3 +1,11 @@
+// @title           CRM API
+// @version         1.0
+// @description     API de gerenciamento de usuários, clientes, produtos, serviços e produtos utilizados em serviços.
+// @host            localhost:8080
+// @BasePath        /
+// @securityDefinitions.apikey BearerAuth
+// @in header
+// @name Authorization
 package main
 
 import (
@@ -9,11 +17,11 @@ import (
 	"syscall"
 	"time"
 
-	"go.uber.org/zap"
-	"go.uber.org/zap/zapcore"
-
 	"github.com/Isaacmaterr/crm-golang/internal/config"
 	"github.com/Isaacmaterr/crm-golang/internal/databases"
+	clienthandler "github.com/Isaacmaterr/crm-golang/internal/handlers/client_handler"
+	producthandler "github.com/Isaacmaterr/crm-golang/internal/handlers/product_handler"
+	servicehandler "github.com/Isaacmaterr/crm-golang/internal/handlers/service_handler"
 	userhandler "github.com/Isaacmaterr/crm-golang/internal/handlers/user_handler"
 	"github.com/Isaacmaterr/crm-golang/internal/middlewares"
 	"github.com/Isaacmaterr/crm-golang/internal/repository"
@@ -22,6 +30,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/go-playground/validator/v10"
 	"go.uber.org/fx"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
 )
 
 func NewDevelopmentLogger() (*zap.Logger, error) {
@@ -69,9 +79,11 @@ func NewGinApiStart(
 	r *gin.Engine,
 	routeVisitor *routes.RouteVisitor,
 	routeUser *routes.UserRoutes,
+	routeClient *routes.ClientRoutes,
+	routeProduct *routes.ProductRoutes,
+	routeService *routes.ServiceRoutes,
 	lx fx.Lifecycle,
 	logger *zap.Logger,
-
 ) {
 	srv := &http.Server{
 		Addr:    ":8080",
@@ -110,10 +122,21 @@ func main() {
 			validator.New,
 			databases.NewDatabaseMysql,
 			repository.NewUserRepository,
+			repository.NewClientRepository,
+			repository.NewProductRepository,
+			repository.NewServiceRepository,
+			repository.NewServiceProductRepository,
 			userhandler.NewUserController,
+			clienthandler.NewClientController,
+			producthandler.NewProductController,
+			servicehandler.NewServiceController,
+			servicehandler.NewServiceProductController,
 			middlewares.NewAuthMiddleware,
 			routes.NewRouteVisitor,
 			routes.NewRouteUser,
+			routes.NewRouteClient,
+			routes.NewRouteProduct,
+			routes.NewRouteService,
 		),
 		fx.Invoke(NewGinApiStart),
 	)
