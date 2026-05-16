@@ -1,10 +1,25 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Login from "./Pages/Login";
 import Dashboard from './Pages/Dashboard';
-import Form from './Pages/User/Form';
-import List from './Pages/User/List';
 import ProtectedRoute from './Component/ProtectedRoute';
-import FormEdit from './Pages/User/FormEdit';
+
+import Home from './Pages/Home';
+
+import UserForm from './Pages/User/Form';
+import UserList from './Pages/User/List';
+import UserFormEdit from './Pages/User/FormEdit';
+
+import ClientList from './Pages/Client/List';
+import ClientForm from './Pages/Client/Form';
+import ClientFormEdit from './Pages/Client/FormEdit';
+
+import ProductList from './Pages/Product/List';
+import ProductForm from './Pages/Product/Form';
+import ProductFormEdit from './Pages/Product/FormEdit';
+
+import ServiceList from './Pages/Service/List';
+import ServiceForm from './Pages/Service/Form';
+import ServiceFormEdit from './Pages/Service/FormEdit';
 
 function App() {
   return (
@@ -19,9 +34,23 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index element={<List />} />
-          <Route path="cadastro" element={<Form />} />
-          <Route path="updated/:id" element={<FormEdit />} />
+          <Route index element={<Home />} />
+
+          <Route path="usuarios" element={<UserList />} />
+          <Route path="cadastro" element={<UserForm />} />
+          <Route path="updated/:id" element={<UserFormEdit />} />
+
+          <Route path="clientes" element={<ClientList />} />
+          <Route path="clientes/cadastro" element={<ClientForm />} />
+          <Route path="clientes/editar/:id" element={<ClientFormEdit />} />
+
+          <Route path="produtos" element={<ProductList />} />
+          <Route path="produtos/cadastro" element={<ProductForm />} />
+          <Route path="produtos/editar/:id" element={<ProductFormEdit />} />
+
+          <Route path="servicos" element={<ServiceList />} />
+          <Route path="servicos/cadastro" element={<ServiceForm />} />
+          <Route path="servicos/editar/:id" element={<ServiceFormEdit />} />
         </Route>
       </Routes>
     </Router>
