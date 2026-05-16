@@ -132,3 +132,11 @@
 {"level":"INFO","ts":"2025-11-29T15:29:27.603Z","caller":"api/main.go:88","msg":"Falha ao iniciar o servidor:http: Server closed"}
 {"level":"INFO","ts":"2025-11-29T15:29:29.382Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
 {"level":"INFO","ts":"2025-11-29T16:17:13.204Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T13:15:04.642Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:12:09.980Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:35:23.746Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:41:22.668Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:49:54.314Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:49:59.731Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:50:18.637Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
+{"level":"INFO","ts":"2026-05-16T16:52:05.455Z","caller":"api/main.go:84","msg":"Starting HTTP server"}
