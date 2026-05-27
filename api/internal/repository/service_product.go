@@ -41,3 +41,37 @@ func (r *ServiceProductRepository) Delete(serviceID, productID int) error {
 	}
 	return nil
 }
+
+func (r *ServiceProductRepository) ListByServiceID(serviceID int) ([]models.ServiceProduct, error) {
+	query := `
+		SELECT sp.id, sp.service_id, sp.product_id, COALESCE(p.name, '') AS name,
+		       sp.quantity_used, sp.unit_cost_at_time, sp.sale_price_at_time,
+		       sp.created_at, sp.updated_at
+		FROM service_products sp
+		LEFT JOIN products p ON p.id = sp.product_id
+		WHERE sp.service_id = ?
+		ORDER BY sp.id ASC`
+
+	rows, err := r.db.Query(query, serviceID)
+	if err != nil {
+		return nil, fmt.Errorf("erro ao listar produtos do serviço: %v", err)
+	}
+	defer rows.Close()
+
+	var list []models.ServiceProduct
+	for rows.Next() {
+		var sp models.ServiceProduct
+		if err := rows.Scan(
+			&sp.ID, &sp.ServiceID, &sp.ProductID, &sp.Name,
+			&sp.QuantityUsed, &sp.UnitCostAtTime, &sp.SalePriceAtTime,
+			&sp.CreatedAt, &sp.UpdatedAt,
+		); err != nil {
+			return nil, fmt.Errorf("erro ao ler produto do serviço: %v", err)
+		}
+		list = append(list, sp)
+	}
+	if list == nil {
+		list = []models.ServiceProduct{}
+	}
+	return list, nil
+}

@@ -12,14 +12,16 @@ import (
 )
 
 type ServiceController struct {
-	serviceRepo *repository.ServiceRepository
-	logger      *zap.Logger
+	serviceRepo        *repository.ServiceRepository
+	serviceProductRepo *repository.ServiceProductRepository
+	logger             *zap.Logger
 }
 
-func NewServiceController(serviceRepo *repository.ServiceRepository, logger *zap.Logger) *ServiceController {
+func NewServiceController(serviceRepo *repository.ServiceRepository, serviceProductRepo *repository.ServiceProductRepository, logger *zap.Logger) *ServiceController {
 	return &ServiceController{
-		serviceRepo: serviceRepo,
-		logger:      logger,
+		serviceRepo:        serviceRepo,
+		serviceProductRepo: serviceProductRepo,
+		logger:             logger,
 	}
 }
 
@@ -117,6 +119,17 @@ func (c *ServiceController) GetService(ctx *gin.Context) {
 		})
 		return
 	}
+
+	products, err := c.serviceProductRepo.ListByServiceID(id)
+	if err != nil {
+		c.logger.Error(err.Error())
+		ctx.JSON(http.StatusInternalServerError, gin.H{
+			"ok":    false,
+			"error": "erro ao buscar produtos do serviço",
+		})
+		return
+	}
+	service.Products = products
 
 	ctx.JSON(http.StatusOK, gin.H{"service": service})
 }

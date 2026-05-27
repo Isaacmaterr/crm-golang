@@ -88,7 +88,7 @@ function ServiceFormEdit() {
                 sale_price_at_time: parseFloat(addForm.sale_price_at_time) || 0,
                 unit_cost_at_time: parseFloat(addForm.unit_cost_at_time) || 0,
             };
-            await api.post(`/logado/service/${params.id}/product`, payload);
+            await api.post(`/logado/service-product/${params.id}`, payload);
             setAddMessage('Produto vinculado com sucesso!');
             setAddForm({ product_id: '', quantity_used: '', sale_price_at_time: '', unit_cost_at_time: '' });
             await loadService();
@@ -102,7 +102,7 @@ function ServiceFormEdit() {
     const handleRemoveProduct = async (productId) => {
         if (!window.confirm('Deseja realmente remover este produto do serviço?')) return;
         try {
-            await api.delete(`/logado/service/${params.id}/product/${productId}`);
+            await api.delete(`/logado/service-product/${params.id}/${productId}`);
             await loadService();
         } catch (error) {
             console.error('Erro ao remover produto:', error);
