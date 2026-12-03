@@ -3,7 +3,9 @@
     "allow": [
       "Bash(go get *)",
       "Bash(swag init *)",
-      "Bash(go install *)"
+      "Bash(go install *)",
+      "PowerShell(docker exec go-dev cat /opt/app/api/internal/routes/client.go)",
+      "Bash(go build *)"
     ]
   }
 }

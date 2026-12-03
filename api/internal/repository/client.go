@@ -28,22 +28,24 @@ func (r *ClientRepository) GetByID(id int) *sql.Row {
 	return r.db.QueryRow("SELECT id, name, email, phone, created_at, updated_at FROM `clients` WHERE id = ?", id)
 }
 
-func (r *ClientRepository) List(page, pageSize int) (*sql.Rows, int, error) {
+func (r *ClientRepository) List(page, pageSize int, name string) (*sql.Rows, int, error) {
 	offset := (page - 1) * pageSize
 
 	query := `
         SELECT id, name, email, phone, created_at, updated_at
         FROM clients
+        WHERE name LIKE ?
         ORDER BY id DESC
         LIMIT ? OFFSET ?`
 
-	rows, err := r.db.Query(query, pageSize, offset)
+	like := "%" + name + "%"
+	rows, err := r.db.Query(query, like, pageSize, offset)
 	if err != nil {
 		return nil, 0, err
 	}
 
 	var totalRecords int
-	err = r.db.QueryRow("SELECT COUNT(*) FROM clients").Scan(&totalRecords)
+	err = r.db.QueryRow("SELECT COUNT(*) FROM clients WHERE name LIKE ?", like).Scan(&totalRecords)
 	if err != nil {
 		rows.Close()
 		return nil, 0, err

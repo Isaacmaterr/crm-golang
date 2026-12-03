@@ -84,14 +84,14 @@ func (c *ProductController) CreateProduct(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Security     BearerAuth
-// @Param        body body validations.UserList true "Paginação"
+// @Param        body body validations.ListByName true "Paginação e filtro opcional por nome"
 // @Success      200 {object} map[string]interface{}
 // @Router       /logado/product/list [post]
 func (c *ProductController) ListProducts(ctx *gin.Context) {
-	var v validations.UserList
+	var v validations.ListByName
 	ctx.ShouldBindJSON(&v)
 
-	products, total, err := c.productRepo.List(v.Page, v.PageSize)
+	products, total, err := c.productRepo.List(v.Page, v.PageSize, v.Name)
 	if err != nil {
 		c.logger.Error(err.Error())
 		ctx.JSON(http.StatusInternalServerError, gin.H{

@@ -1,6 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import api from '../../Service/api';
 import { useParams } from 'react-router-dom';
+import {
+    BellAlertIcon, TagIcon, CurrencyDollarIcon, ClockIcon, Bars3BottomLeftIcon,
+    PowerIcon, ArrowPathIcon, RocketLaunchIcon, ArchiveBoxIcon, PlusCircleIcon,
+    LinkIcon, CheckCircleIcon, ExclamationTriangleIcon, TrashIcon,
+} from '@heroicons/react/24/outline';
 
 const CATEGORIES = ['Hair', 'Skin', 'Nail', 'Makeup', 'Other'];
 
@@ -120,12 +125,12 @@ function ServiceFormEdit() {
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                        <label className={labelClass}><i className="fas fa-concierge-bell mr-2 text-purple-400"></i>Nome *</label>
+                        <label className={labelClass}><BellAlertIcon className="size-4 mr-2 text-purple-400" />Nome *</label>
                         <input type="text" name="name" value={formData.name} onChange={handleChange} required className={inputClass} />
                     </div>
 
                     <div className="space-y-2">
-                        <label className={labelClass}><i className="fas fa-tags mr-2 text-purple-400"></i>Categoria *</label>
+                        <label className={labelClass}><TagIcon className="size-4 mr-2 text-purple-400" />Categoria *</label>
                         <select name="category" value={formData.category} onChange={handleChange} required className={inputClass}>
                             <option value="">Selecione...</option>
                             {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -133,24 +138,24 @@ function ServiceFormEdit() {
                     </div>
 
                     <div className="space-y-2">
-                        <label className={labelClass}><i className="fas fa-dollar-sign mr-2 text-purple-400"></i>Preço Base *</label>
+                        <label className={labelClass}><CurrencyDollarIcon className="size-4 mr-2 text-purple-400" />Preço Base *</label>
                         <input type="number" step="0.01" name="base_price" value={formData.base_price} onChange={handleChange} required className={inputClass} />
                     </div>
 
                     <div className="space-y-2">
-                        <label className={labelClass}><i className="fas fa-clock mr-2 text-purple-400"></i>Duração (minutos) *</label>
+                        <label className={labelClass}><ClockIcon className="size-4 mr-2 text-purple-400" />Duração (minutos) *</label>
                         <input type="number" name="duration_minutes" value={formData.duration_minutes} onChange={handleChange} required min={1} className={inputClass} />
                     </div>
                 </div>
 
                 <div className="space-y-2">
-                    <label className={labelClass}><i className="fas fa-align-left mr-2 text-purple-400"></i>Descrição</label>
+                    <label className={labelClass}><Bars3BottomLeftIcon className="size-4 mr-2 text-purple-400" />Descrição</label>
                     <textarea name="description" value={formData.description} onChange={handleChange} rows={3} className={inputClass} />
                 </div>
 
                 <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-purple-500/20">
                     <div className="flex items-center space-x-3">
-                        <i className={`fas fa-power-off text-lg ${formData.active ? 'text-green-400' : 'text-gray-500'}`}></i>
+                        <PowerIcon className={`size-5 ${formData.active ? 'text-green-400' : 'text-gray-500'}`} />
                         <span className="font-medium text-gray-300">Serviço ativo</span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -161,16 +166,18 @@ function ServiceFormEdit() {
 
                 <button type="submit" disabled={loading} className="w-full py-3 px-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed">
                     {loading ? (
-                        <div className="flex items-center justify-center"><i className="fas fa-spinner fa-spin mr-2"></i>Atualizando...</div>
+                        <div className="flex items-center justify-center"><ArrowPathIcon className="size-4 mr-2 animate-spin" />Atualizando...</div>
                     ) : (
-                        <div className="flex items-center justify-center"><i className="fas fa-rocket mr-2"></i>Atualizar Serviço</div>
+                        <div className="flex items-center justify-center"><RocketLaunchIcon className="size-4 mr-2" />Atualizar Serviço</div>
                     )}
                 </button>
 
                 {message && (
                     <div className={`p-4 rounded-lg border ${message.includes('sucesso') ? 'bg-green-900/30 border-green-500 text-green-400' : 'bg-red-900/30 border-red-500 text-red-400'}`}>
                         <div className="flex items-center">
-                            <i className={`fas ${message.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2`}></i>
+                            {message.includes('sucesso')
+                                ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                                : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                             {message}
                         </div>
                     </div>
@@ -179,8 +186,8 @@ function ServiceFormEdit() {
 
             {/* Seção de produtos vinculados */}
             <div className="space-y-6">
-                <h2 className="text-xl font-bold text-white border-b border-purple-500/30 pb-3">
-                    <i className="fas fa-boxes mr-2 text-purple-400"></i>
+                <h2 className="flex items-center text-xl font-bold text-white border-b border-purple-500/30 pb-3">
+                    <ArchiveBoxIcon className="size-5 mr-2 text-purple-400" />
                     Produtos Vinculados
                 </h2>
 
@@ -207,8 +214,9 @@ function ServiceFormEdit() {
                                         <td className="px-3 py-2 whitespace-nowrap">
                                             <button
                                                 onClick={() => handleRemoveProduct(sp.product_id)}
-                                                className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors"
+                                                className="inline-flex items-center gap-1 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors"
                                             >
+                                                <TrashIcon className="size-3.5" />
                                                 Remover
                                             </button>
                                         </td>
@@ -223,8 +231,8 @@ function ServiceFormEdit() {
 
                 {/* Formulário para adicionar produto */}
                 <form onSubmit={handleAddProduct} className="p-4 bg-gray-800/30 rounded-lg border border-purple-500/20 space-y-4">
-                    <h3 className="text-sm font-semibold text-gray-300">
-                        <i className="fas fa-plus-circle mr-2 text-purple-400"></i>
+                    <h3 className="flex items-center text-sm font-semibold text-gray-300">
+                        <PlusCircleIcon className="size-4 mr-2 text-purple-400" />
                         Adicionar Produto
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -256,15 +264,17 @@ function ServiceFormEdit() {
 
                     <button type="submit" disabled={addLoading} className="py-2 px-6 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed">
                         {addLoading ? (
-                            <span><i className="fas fa-spinner fa-spin mr-2"></i>Vinculando...</span>
+                            <span className="inline-flex items-center"><ArrowPathIcon className="size-4 mr-2 animate-spin" />Vinculando...</span>
                         ) : (
-                            <span><i className="fas fa-link mr-2"></i>Vincular Produto</span>
+                            <span className="inline-flex items-center"><LinkIcon className="size-4 mr-2" />Vincular Produto</span>
                         )}
                     </button>
 
                     {addMessage && (
-                        <div className={`p-3 rounded-lg border text-sm ${addMessage.includes('sucesso') ? 'bg-green-900/30 border-green-500 text-green-400' : 'bg-red-900/30 border-red-500 text-red-400'}`}>
-                            <i className={`fas ${addMessage.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2`}></i>
+                        <div className={`flex items-center p-3 rounded-lg border text-sm ${addMessage.includes('sucesso') ? 'bg-green-900/30 border-green-500 text-green-400' : 'bg-red-900/30 border-red-500 text-red-400'}`}>
+                            {addMessage.includes('sucesso')
+                                ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                                : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                             {addMessage}
                         </div>
                     )}

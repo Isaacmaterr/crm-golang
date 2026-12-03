@@ -71,6 +71,46 @@ CREATE TABLE IF NOT EXISTS service_products (
     UNIQUE KEY unique_service_product (service_id, product_id)
 );
 
+-- Tabela de vendas/atendimentos
+CREATE TABLE IF NOT EXISTS sales (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_id INT NOT NULL,
+    status ENUM('scheduled', 'in_progress', 'completed', 'cancelled') NOT NULL DEFAULT 'scheduled',
+    payment_status ENUM('pending', 'paid', 'cancelled') NOT NULL DEFAULT 'pending',
+    total_price DECIMAL(10,2) NOT NULL DEFAULT 0,
+    scheduled_at DATETIME NOT NULL,
+    completed_at DATETIME NULL,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+);
+
+-- Serviços vinculados a uma venda (uma venda pode ter vários)
+CREATE TABLE IF NOT EXISTS sale_services (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sale_id INT NOT NULL,
+    service_id INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,
+    FOREIGN KEY (service_id) REFERENCES services(id)
+);
+
+-- Produtos vinculados a uma venda (uma venda pode ter vários)
+CREATE TABLE IF NOT EXISTS sale_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sale_id INT NOT NULL,
+    product_id INT NOT NULL,
+    quantity DECIMAL(10,2) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (sale_id) REFERENCES sales(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
 -- Tabela de agendamentos
 CREATE TABLE IF NOT EXISTS appointments (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -100,6 +140,9 @@ CREATE INDEX idx_appointments_status ON appointments(status);
 CREATE INDEX idx_clients_name ON clients(name);
 CREATE INDEX idx_products_category ON products(category);
 CREATE INDEX idx_services_category ON services(category);
+CREATE INDEX idx_sales_client ON sales(client_id);
+CREATE INDEX idx_sale_services_sale ON sale_services(sale_id);
+CREATE INDEX idx_sale_products_sale ON sale_products(sale_id);
 
 -- Inserir dados iniciais de exemplo
 INSERT INTO `crm_go`.`users` (`username`, `password`, `nick`, `activated`) VALUES ('teste1234', '$2a$14$3Yo3NuinMvS5ljDBIyLuNel0voxq4yBR5O8I.Kw/2oo4rVpvH6P2q', 'teste', '1');

@@ -41,13 +41,14 @@ func (r *ServiceRepository) GetByID(id int) (*models.Service, error) {
 	return &s, nil
 }
 
-func (r *ServiceRepository) List(page, pageSize int) ([]models.Service, int, error) {
+func (r *ServiceRepository) List(page, pageSize int, name string) ([]models.Service, int, error) {
 	offset := (page - 1) * pageSize
 
 	query := `SELECT id, name, description, category, duration_minutes, base_price, active, created_at, updated_at
-		FROM services ORDER BY id DESC LIMIT ? OFFSET ?`
+		FROM services WHERE name LIKE ? ORDER BY id DESC LIMIT ? OFFSET ?`
 
-	rows, err := r.db.Query(query, pageSize, offset)
+	like := "%" + name + "%"
+	rows, err := r.db.Query(query, like, pageSize, offset)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -66,7 +67,7 @@ func (r *ServiceRepository) List(page, pageSize int) ([]models.Service, int, err
 	}
 
 	var totalRecords int
-	if err := r.db.QueryRow("SELECT COUNT(*) FROM services").Scan(&totalRecords); err != nil {
+	if err := r.db.QueryRow("SELECT COUNT(*) FROM services WHERE name LIKE ?", like).Scan(&totalRecords); err != nil {
 		return nil, 0, err
 	}
 

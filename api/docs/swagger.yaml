@@ -1,43 +1,67 @@
 basePath: /
 definitions:
-  models.User:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientCreated:
     properties:
-      activated:
+      email:
+        type: string
+      name:
+        minLength: 1
+        type: string
+      phone:
+        type: string
+    required:
+    - name
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientUpdated:
+    properties:
+      email:
+        type: string
+      name:
+        minLength: 1
+        type: string
+      phone:
+        type: string
+    required:
+    - name
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatMessage:
+    properties:
+      content:
+        type: string
+      role:
+        enum:
+        - user
+        - assistant
+        type: string
+    required:
+    - content
+    - role
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatRequest:
+    properties:
+      messages:
+        items:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatMessage'
+        minItems: 1
+        type: array
+    required:
+    - messages
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName:
+    properties:
+      name:
+        type: string
+      page:
+        minimum: 1
         type: integer
-      id:
-        type: string
-      nick:
-        type: string
-      password:
-        type: string
-      username:
-        type: string
-    type: object
-  validations.ClientCreated:
-    properties:
-      email:
-        type: string
-      name:
-        minLength: 1
-        type: string
-      phone:
-        type: string
+      page_size:
+        minimum: 1
+        type: integer
     required:
-    - name
+    - page
+    - page_size
     type: object
-  validations.ClientUpdated:
-    properties:
-      email:
-        type: string
-      name:
-        minLength: 1
-        type: string
-      phone:
-        type: string
-    required:
-    - name
-    type: object
-  validations.ProductCreated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductCreated:
     properties:
       active:
         type: boolean
@@ -83,7 +107,7 @@ definitions:
     - name
     - unit_cost
     type: object
-  validations.ProductUpdated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductUpdated:
     properties:
       active:
         type: boolean
@@ -129,7 +153,90 @@ definitions:
     - name
     - unit_cost
     type: object
-  validations.ServiceCreated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleCreated:
+    properties:
+      client_id:
+        minimum: 1
+        type: integer
+      notes:
+        type: string
+      products:
+        items:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleProductInput'
+        type: array
+      scheduled_at:
+        type: string
+      services:
+        items:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleServiceInput'
+        type: array
+      total_price:
+        type: number
+    required:
+    - client_id
+    - scheduled_at
+    - total_price
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleProductInput:
+    properties:
+      price:
+        type: number
+      product_id:
+        minimum: 1
+        type: integer
+      quantity:
+        type: number
+    required:
+    - price
+    - product_id
+    - quantity
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleServiceInput:
+    properties:
+      price:
+        type: number
+      service_id:
+        minimum: 1
+        type: integer
+    required:
+    - price
+    - service_id
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleUpdated:
+    properties:
+      completed_at:
+        type: string
+      notes:
+        type: string
+      payment_status:
+        enum:
+        - pending
+        - paid
+        - cancelled
+        type: string
+      status:
+        enum:
+        - scheduled
+        - in_progress
+        - completed
+        - cancelled
+        type: string
+      total_price:
+        type: number
+    required:
+    - payment_status
+    - status
+    - total_price
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaveAPIKey:
+    properties:
+      api_key:
+        minLength: 10
+        type: string
+    required:
+    - api_key
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceCreated:
     properties:
       active:
         type: boolean
@@ -157,7 +264,7 @@ definitions:
     - duration_minutes
     - name
     type: object
-  validations.ServiceProductAdd:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceProductAdd:
     properties:
       product_id:
         type: integer
@@ -171,7 +278,7 @@ definitions:
     - product_id
     - quantity_used
     type: object
-  validations.ServiceUpdated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceUpdated:
     properties:
       active:
         type: boolean
@@ -199,7 +306,7 @@ definitions:
     - duration_minutes
     - name
     type: object
-  validations.UserCreated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserCreated:
     properties:
       nick:
         minLength: 5
@@ -215,7 +322,7 @@ definitions:
     - password
     - username
     type: object
-  validations.UserList:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList:
     properties:
       page:
         minimum: 1
@@ -227,7 +334,7 @@ definitions:
     - page
     - page_size
     type: object
-  validations.UserUpdated:
+  github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserUpdated:
     properties:
       activated:
         minimum: 1
@@ -238,6 +345,43 @@ definitions:
     required:
     - activated
     - nick
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_models.ChatToolCall:
+    properties:
+      error:
+        type: string
+      input:
+        items:
+          type: integer
+        type: array
+      name:
+        type: string
+      result:
+        items:
+          type: integer
+        type: array
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_models.FinancialChatResponse:
+    properties:
+      reply:
+        type: string
+      tool_calls:
+        items:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.ChatToolCall'
+        type: array
+    type: object
+  github_com_Isaacmaterr_crm-golang_internal_models.User:
+    properties:
+      activated:
+        type: integer
+      id:
+        type: string
+      nick:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
     type: object
 host: localhost:8080
 info:
@@ -257,7 +401,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ClientCreated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientCreated'
       produces:
       - application/json
       responses:
@@ -333,12 +477,12 @@ paths:
       consumes:
       - application/json
       parameters:
-      - description: Paginação
+      - description: Paginação e filtro opcional por nome
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserList'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName'
       produces:
       - application/json
       responses:
@@ -367,7 +511,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ClientUpdated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientUpdated'
       produces:
       - application/json
       responses:
@@ -386,6 +530,84 @@ paths:
       summary: Atualizar cliente
       tags:
       - clients
+  /logado/financial-chat/api-key:
+    post:
+      consumes:
+      - application/json
+      description: Criptografa e persiste a chave da API Anthropic para o usuário
+        autenticado. Faz upsert — se já existir, substitui.
+      parameters:
+      - description: Chave da API Anthropic
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaveAPIKey'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Salvar chave da API Anthropic
+      tags:
+      - financial-chat
+  /logado/financial-chat/chat:
+    post:
+      consumes:
+      - application/json
+      description: Recebe o histórico da conversa. O modelo decide qual tool chamar
+        (list_services, get_service_pricing) e com quais parâmetros; o backend executa
+        a tool, devolve o resultado ao modelo e repete até obter a resposta final.
+        Requer chave da API Anthropic salva previamente.
+      parameters:
+      - description: Histórico da conversa
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.FinancialChatResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Chat financeiro com tools
+      tags:
+      - financial-chat
   /logado/product/created:
     post:
       consumes:
@@ -396,7 +618,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ProductCreated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductCreated'
       produces:
       - application/json
       responses:
@@ -472,12 +694,12 @@ paths:
       consumes:
       - application/json
       parameters:
-      - description: Paginação
+      - description: Paginação e filtro opcional por nome
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserList'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName'
       produces:
       - application/json
       responses:
@@ -506,7 +728,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ProductUpdated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductUpdated'
       produces:
       - application/json
       responses:
@@ -525,6 +747,184 @@ paths:
       summary: Atualizar produto
       tags:
       - products
+  /logado/sale/created:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Dados da venda
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleCreated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Registrar venda/atendimento
+      tags:
+      - sales
+  /logado/sale/delete/{id}:
+    delete:
+      parameters:
+      - description: ID da venda
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Deletar venda
+      tags:
+      - sales
+  /logado/sale/get/{id}:
+    get:
+      parameters:
+      - description: ID da venda
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Buscar venda por ID
+      tags:
+      - sales
+  /logado/sale/list:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar vendas
+      tags:
+      - sales
+  /logado/sale/list-by-client/{client_id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID do cliente
+        in: path
+        name: client_id
+        required: true
+        type: integer
+      - description: Paginação
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Listar vendas por cliente
+      tags:
+      - sales
+  /logado/sale/updated/{id}:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID da venda
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Dados para atualização
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleUpdated'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Atualizar venda
+      tags:
+      - sales
   /logado/service-product/{service_id}:
     post:
       consumes:
@@ -540,7 +940,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ServiceProductAdd'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceProductAdd'
       produces:
       - application/json
       responses:
@@ -600,7 +1000,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ServiceCreated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceCreated'
       produces:
       - application/json
       responses:
@@ -676,12 +1076,12 @@ paths:
       consumes:
       - application/json
       parameters:
-      - description: Paginação
+      - description: Paginação e filtro opcional por nome
         in: body
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserList'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName'
       produces:
       - application/json
       responses:
@@ -710,7 +1110,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.ServiceUpdated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceUpdated'
       produces:
       - application/json
       responses:
@@ -739,7 +1139,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserCreated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserCreated'
       produces:
       - application/json
       responses:
@@ -789,7 +1189,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserList'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList'
       produces:
       - application/json
       responses:
@@ -818,7 +1218,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/validations.UserUpdated'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserUpdated'
       produces:
       - application/json
       responses:
@@ -842,7 +1242,7 @@ paths:
         name: body
         required: true
         schema:
-          $ref: '#/definitions/models.User'
+          $ref: '#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.User'
       produces:
       - application/json
       responses:

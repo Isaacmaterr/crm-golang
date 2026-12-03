@@ -33,7 +33,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ClientCreated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientCreated"
                         }
                     }
                 ],
@@ -156,12 +156,12 @@
                 "summary": "Listar clientes",
                 "parameters": [
                     {
-                        "description": "Paginação",
+                        "description": "Paginação e filtro opcional por nome",
                         "name": "body",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserList"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName"
                         }
                     }
                 ],
@@ -207,7 +207,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ClientUpdated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientUpdated"
                         }
                     }
                 ],
@@ -221,6 +221,120 @@
                     },
                     "422": {
                         "description": "Unprocessable Entity",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/financial-chat/api-key": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Criptografa e persiste a chave da API Anthropic para o usuário autenticado. Faz upsert — se já existir, substitui.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "financial-chat"
+                ],
+                "summary": "Salvar chave da API Anthropic",
+                "parameters": [
+                    {
+                        "description": "Chave da API Anthropic",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaveAPIKey"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/financial-chat/chat": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Recebe o histórico da conversa. O modelo decide qual tool chamar (list_services, get_service_pricing) e com quais parâmetros; o backend executa a tool, devolve o resultado ao modelo e repete até obter a resposta final. Requer chave da API Anthropic salva previamente.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "financial-chat"
+                ],
+                "summary": "Chat financeiro com tools",
+                "parameters": [
+                    {
+                        "description": "Histórico da conversa",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.FinancialChatResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -253,7 +367,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ProductCreated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductCreated"
                         }
                     }
                 ],
@@ -376,12 +490,12 @@
                 "summary": "Listar produtos",
                 "parameters": [
                     {
-                        "description": "Paginação",
+                        "description": "Paginação e filtro opcional por nome",
                         "name": "body",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserList"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName"
                         }
                     }
                 ],
@@ -427,7 +541,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ProductUpdated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductUpdated"
                         }
                     }
                 ],
@@ -441,6 +555,286 @@
                     },
                     "422": {
                         "description": "Unprocessable Entity",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/created": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Registrar venda/atendimento",
+                "parameters": [
+                    {
+                        "description": "Dados da venda",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleCreated"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/delete/{id}": {
+            "delete": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Deletar venda",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID da venda",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/get/{id}": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Buscar venda por ID",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID da venda",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/list": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Listar vendas",
+                "parameters": [
+                    {
+                        "description": "Paginação",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/list-by-client/{client_id}": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Listar vendas por cliente",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID do cliente",
+                        "name": "client_id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Paginação",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
+        "/logado/sale/updated/{id}": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "sales"
+                ],
+                "summary": "Atualizar venda",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "ID da venda",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Dados para atualização",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleUpdated"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Entity",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -480,7 +874,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ServiceProductAdd"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceProductAdd"
                         }
                     }
                 ],
@@ -574,7 +968,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ServiceCreated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceCreated"
                         }
                     }
                 ],
@@ -697,12 +1091,12 @@
                 "summary": "Listar serviços",
                 "parameters": [
                     {
-                        "description": "Paginação",
+                        "description": "Paginação e filtro opcional por nome",
                         "name": "body",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserList"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName"
                         }
                     }
                 ],
@@ -748,7 +1142,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.ServiceUpdated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceUpdated"
                         }
                     }
                 ],
@@ -794,7 +1188,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserCreated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserCreated"
                         }
                     }
                 ],
@@ -874,7 +1268,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserList"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList"
                         }
                     }
                 ],
@@ -920,7 +1314,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/validations.UserUpdated"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserUpdated"
                         }
                     }
                 ],
@@ -954,7 +1348,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/models.User"
+                            "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.User"
                         }
                     }
                 ],
@@ -978,27 +1372,7 @@
         }
     },
     "definitions": {
-        "models.User": {
-            "type": "object",
-            "properties": {
-                "activated": {
-                    "type": "integer"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "nick": {
-                    "type": "string"
-                },
-                "password": {
-                    "type": "string"
-                },
-                "username": {
-                    "type": "string"
-                }
-            }
-        },
-        "validations.ClientCreated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientCreated": {
             "type": "object",
             "required": [
                 "name"
@@ -1016,7 +1390,7 @@
                 }
             }
         },
-        "validations.ClientUpdated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ClientUpdated": {
             "type": "object",
             "required": [
                 "name"
@@ -1034,7 +1408,61 @@
                 }
             }
         },
-        "validations.ProductCreated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatMessage": {
+            "type": "object",
+            "required": [
+                "content",
+                "role"
+            ],
+            "properties": {
+                "content": {
+                    "type": "string"
+                },
+                "role": {
+                    "type": "string",
+                    "enum": [
+                        "user",
+                        "assistant"
+                    ]
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatRequest": {
+            "type": "object",
+            "required": [
+                "messages"
+            ],
+            "properties": {
+                "messages": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.FinancialChatMessage"
+                    }
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ListByName": {
+            "type": "object",
+            "required": [
+                "page",
+                "page_size"
+            ],
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "page": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "page_size": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductCreated": {
             "type": "object",
             "required": [
                 "category",
@@ -1098,7 +1526,7 @@
                 }
             }
         },
-        "validations.ProductUpdated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ProductUpdated": {
             "type": "object",
             "required": [
                 "category",
@@ -1162,7 +1590,126 @@
                 }
             }
         },
-        "validations.ServiceCreated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleCreated": {
+            "type": "object",
+            "required": [
+                "client_id",
+                "scheduled_at",
+                "total_price"
+            ],
+            "properties": {
+                "client_id": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "products": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleProductInput"
+                    }
+                },
+                "scheduled_at": {
+                    "type": "string"
+                },
+                "services": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleServiceInput"
+                    }
+                },
+                "total_price": {
+                    "type": "number"
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleProductInput": {
+            "type": "object",
+            "required": [
+                "price",
+                "product_id",
+                "quantity"
+            ],
+            "properties": {
+                "price": {
+                    "type": "number"
+                },
+                "product_id": {
+                    "type": "integer",
+                    "minimum": 1
+                },
+                "quantity": {
+                    "type": "number"
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleServiceInput": {
+            "type": "object",
+            "required": [
+                "price",
+                "service_id"
+            ],
+            "properties": {
+                "price": {
+                    "type": "number"
+                },
+                "service_id": {
+                    "type": "integer",
+                    "minimum": 1
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaleUpdated": {
+            "type": "object",
+            "required": [
+                "payment_status",
+                "status",
+                "total_price"
+            ],
+            "properties": {
+                "completed_at": {
+                    "type": "string"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "payment_status": {
+                    "type": "string",
+                    "enum": [
+                        "pending",
+                        "paid",
+                        "cancelled"
+                    ]
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "scheduled",
+                        "in_progress",
+                        "completed",
+                        "cancelled"
+                    ]
+                },
+                "total_price": {
+                    "type": "number"
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.SaveAPIKey": {
+            "type": "object",
+            "required": [
+                "api_key"
+            ],
+            "properties": {
+                "api_key": {
+                    "type": "string",
+                    "minLength": 10
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceCreated": {
             "type": "object",
             "required": [
                 "base_price",
@@ -1200,7 +1747,7 @@
                 }
             }
         },
-        "validations.ServiceProductAdd": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceProductAdd": {
             "type": "object",
             "required": [
                 "product_id",
@@ -1221,7 +1768,7 @@
                 }
             }
         },
-        "validations.ServiceUpdated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.ServiceUpdated": {
             "type": "object",
             "required": [
                 "base_price",
@@ -1259,7 +1806,7 @@
                 }
             }
         },
-        "validations.UserCreated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserCreated": {
             "type": "object",
             "required": [
                 "nick",
@@ -1281,7 +1828,7 @@
                 }
             }
         },
-        "validations.UserList": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserList": {
             "type": "object",
             "required": [
                 "page",
@@ -1298,7 +1845,7 @@
                 }
             }
         },
-        "validations.UserUpdated": {
+        "github_com_Isaacmaterr_crm-golang_internal_middlewares_validations.UserUpdated": {
             "type": "object",
             "required": [
                 "activated",
@@ -1312,6 +1859,63 @@
                 "nick": {
                     "type": "string",
                     "minLength": 1
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_models.ChatToolCall": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string"
+                },
+                "input": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "result": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_models.FinancialChatResponse": {
+            "type": "object",
+            "properties": {
+                "reply": {
+                    "type": "string"
+                },
+                "tool_calls": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_Isaacmaterr_crm-golang_internal_models.ChatToolCall"
+                    }
+                }
+            }
+        },
+        "github_com_Isaacmaterr_crm-golang_internal_models.User": {
+            "type": "object",
+            "properties": {
+                "activated": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "nick": {
+                    "type": "string"
+                },
+                "password": {
+                    "type": "string"
+                },
+                "username": {
+                    "type": "string"
                 }
             }
         }

@@ -1,6 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import api from '../../Service/api';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import PageHeader from '../../Component/PageHeader';
+import Pagination from '../../Component/Pagination';
+import { EditButton, DeleteButton } from '../../Component/TableActions';
+import { CubeIcon } from '@heroicons/react/24/outline';
 
 function ProductList() {
     const [list, setList] = useState([]);
@@ -42,98 +46,59 @@ function ProductList() {
         }
     };
 
-    const renderPageNumbers = () => {
-        const pages = [];
-        for (let i = 1; i <= totalPages; i++) {
-            pages.push(
-                <button
-                    key={i}
-                    onClick={() => handlePageChange(i)}
-                    className={`px-3 py-2 rounded ${page === i
-                        ? 'bg-blue-500 text-white'
-                        : 'bg-gray-200 hover:bg-gray-300 text-gray-700'
-                        }`}
-                >
-                    {i}
-                </button>
-            );
-        }
-        return pages;
-    };
-
     return (
         <>
-            <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                <div className="flex items-center justify-between">
-                    <button
-                        onClick={() => navigate('/dashboard/produtos/cadastro')}
-                        className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded"
-                    >
-                        Cadastrar
-                    </button>
-                </div>
-            </div>
-            <div className="overflow-x-auto rounded border border-gray-300 shadow-sm dark:border-gray-600">
-                <table className="min-w-full divide-y-2 divide-gray-200 dark:divide-gray-700">
-                    <thead className="ltr:text-left rtl:text-right">
-                        <tr className="*:font-medium *:text-gray-900 dark:*:text-white">
-                            <th className="px-3 py-2 whitespace-nowrap">ID</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Nome</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Categoria</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Custo Unit.</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Estoque</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Status</th>
-                            <th className="px-3 py-2 whitespace-nowrap">Ações</th>
+            <PageHeader actionLabel="Cadastrar" onAction={() => navigate('/dashboard/produtos/cadastro')} />
+            <div className="overflow-x-auto rounded-xl border border-gray-700 bg-gray-800/40 shadow-sm">
+                <table className="min-w-full divide-y divide-gray-700">
+                    <thead>
+                        <tr className="*:px-3 *:py-3 *:text-left *:text-xs *:font-semibold *:uppercase *:tracking-wide *:text-gray-400 *:whitespace-nowrap">
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Categoria</th>
+                            <th>Custo Unit.</th>
+                            <th>Estoque</th>
+                            <th>Status</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                        {list.map((item) => (
-                            <tr key={item.id} className="*:text-gray-900 *:first:font-medium dark:*:text-white">
-                                <td className="px-3 py-2 whitespace-nowrap">{item.id}</td>
-                                <td className="px-3 py-2 whitespace-nowrap">{item.name}</td>
-                                <td className="px-3 py-2 whitespace-nowrap">{item.category}</td>
-                                <td className="px-3 py-2 whitespace-nowrap">R$ {Number(item.unit_cost).toFixed(2)}</td>
-                                <td className="px-3 py-2 whitespace-nowrap">{item.stock_quantity}</td>
-                                <td className="px-3 py-2 whitespace-nowrap">
-                                    {item.active ? 'Ativo' : 'Inativo'}
+                    <tbody className="divide-y divide-gray-700/60">
+                        {list.length === 0 && (
+                            <tr>
+                                <td colSpan={7} className="px-3 py-10 text-center text-sm text-gray-500">
+                                    <div className="flex flex-col items-center gap-2">
+                                        <CubeIcon className="size-8 text-gray-600" />
+                                        Nenhum produto encontrado.
+                                    </div>
                                 </td>
-                                <td className="px-3 py-2 whitespace-nowrap flex gap-2">
-                                    <Link to={'/dashboard/produtos/editar/' + item.id}>
-                                        <button className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm transition-colors">
-                                            Editar
-                                        </button>
-                                    </Link>
-                                    <button
-                                        onClick={() => handleDelete(item.id)}
-                                        className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors"
-                                    >
-                                        Excluir
-                                    </button>
+                            </tr>
+                        )}
+                        {list.map((item) => (
+                            <tr key={item.id} className="hover:bg-white/5 transition-colors">
+                                <td className="px-3 py-3 text-sm text-gray-400 whitespace-nowrap">{item.id}</td>
+                                <td className="px-3 py-3 text-sm font-medium text-white whitespace-nowrap">{item.name}</td>
+                                <td className="px-3 py-3 text-sm text-gray-300 whitespace-nowrap">{item.category}</td>
+                                <td className="px-3 py-3 text-sm text-gray-300 whitespace-nowrap">R$ {Number(item.unit_cost).toFixed(2)}</td>
+                                <td className="px-3 py-3 text-sm text-gray-300 whitespace-nowrap">{item.stock_quantity}</td>
+                                <td className="px-3 py-3 whitespace-nowrap">
+                                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${item.active
+                                        ? 'bg-green-400/10 text-green-300 ring-green-400/20'
+                                        : 'bg-gray-400/10 text-gray-400 ring-gray-400/20'
+                                        }`}>
+                                        {item.active ? 'Ativo' : 'Inativo'}
+                                    </span>
+                                </td>
+                                <td className="px-3 py-3 whitespace-nowrap">
+                                    <div className="flex items-center gap-1">
+                                        <EditButton to={'/dashboard/produtos/editar/' + item.id} />
+                                        <DeleteButton onClick={() => handleDelete(item.id)} />
+                                    </div>
                                 </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
-                <div className="flex items-center justify-center space-x-2 mt-6">
-                    <button
-                        onClick={() => handlePageChange(page - 1)}
-                        disabled={page === 1}
-                        className="px-3 py-2 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 disabled:bg-gray-100 disabled:text-gray-400"
-                    >
-                        Anterior
-                    </button>
-                    {renderPageNumbers()}
-                    <button
-                        onClick={() => handlePageChange(page + 1)}
-                        disabled={page === totalPages}
-                        className="px-3 py-2 rounded bg-gray-200 hover:bg-gray-300 text-gray-700 disabled:bg-gray-100 disabled:text-gray-400"
-                    >
-                        Próxima
-                    </button>
-                </div>
-                <div className="text-center mt-2 text-gray-600">
-                    Página {page} de {totalPages}
-                </div>
+                <Pagination page={page} totalPages={totalPages} onPageChange={handlePageChange} />
             </div>
         </>
     );

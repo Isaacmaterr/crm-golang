@@ -21,6 +21,17 @@ import ServiceList from './Pages/Service/List';
 import ServiceForm from './Pages/Service/Form';
 import ServiceFormEdit from './Pages/Service/FormEdit';
 
+import SaleList from './Pages/Sale/List';
+import SaleForm from './Pages/Sale/Form';
+import SaleFormEdit from './Pages/Sale/FormEdit';
+
+import CostList from './Pages/Cost/List';
+import CostForm from './Pages/Cost/Form';
+import CostFormEdit from './Pages/Cost/FormEdit';
+
+import FinancialChat from './Pages/FinancialChat/Chat';
+import CompanySettings from './Pages/Settings/Company';
+
 function App() {
   return (
     <Router>
@@ -51,6 +62,18 @@ function App() {
           <Route path="servicos" element={<ServiceList />} />
           <Route path="servicos/cadastro" element={<ServiceForm />} />
           <Route path="servicos/editar/:id" element={<ServiceFormEdit />} />
+
+          <Route path="vendas" element={<SaleList />} />
+          <Route path="vendas/cadastro" element={<SaleForm />} />
+          <Route path="vendas/editar/:id" element={<SaleFormEdit />} />
+
+          <Route path="custos" element={<CostList />} />
+          <Route path="custos/cadastro" element={<CostForm />} />
+          <Route path="custos/editar/:id" element={<CostFormEdit />} />
+
+          <Route path="agente-financeiro" element={<FinancialChat />} />
+
+          <Route path="configuracoes" element={<CompanySettings />} />
         </Route>
       </Routes>
     </Router>

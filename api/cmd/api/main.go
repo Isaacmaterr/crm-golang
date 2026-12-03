@@ -20,7 +20,10 @@ import (
 	"github.com/Isaacmaterr/crm-golang/internal/config"
 	"github.com/Isaacmaterr/crm-golang/internal/databases"
 	clienthandler "github.com/Isaacmaterr/crm-golang/internal/handlers/client_handler"
+	costhandler "github.com/Isaacmaterr/crm-golang/internal/handlers/cost_handler"
+	financialchathandler "github.com/Isaacmaterr/crm-golang/internal/handlers/financial_chat_handler"
 	producthandler "github.com/Isaacmaterr/crm-golang/internal/handlers/product_handler"
+	salehandler "github.com/Isaacmaterr/crm-golang/internal/handlers/sale_handler"
 	servicehandler "github.com/Isaacmaterr/crm-golang/internal/handlers/service_handler"
 	userhandler "github.com/Isaacmaterr/crm-golang/internal/handlers/user_handler"
 	"github.com/Isaacmaterr/crm-golang/internal/middlewares"
@@ -82,6 +85,9 @@ func NewGinApiStart(
 	routeClient *routes.ClientRoutes,
 	routeProduct *routes.ProductRoutes,
 	routeService *routes.ServiceRoutes,
+	routeFinancialChat *routes.FinancialChatRoutes,
+	routeSale *routes.SaleRoutes,
+	routeCost *routes.CostRoutes,
 	lx fx.Lifecycle,
 	logger *zap.Logger,
 ) {
@@ -126,17 +132,28 @@ func main() {
 			repository.NewProductRepository,
 			repository.NewServiceRepository,
 			repository.NewServiceProductRepository,
+			repository.NewSaleRepository,
+			repository.NewSaleServiceRepository,
+			repository.NewSaleProductRepository,
+			repository.NewUserAPIKeyRepository,
+			repository.NewCostRepository,
 			userhandler.NewUserController,
 			clienthandler.NewClientController,
 			producthandler.NewProductController,
 			servicehandler.NewServiceController,
 			servicehandler.NewServiceProductController,
+			financialchathandler.NewFinancialChatController,
+			salehandler.NewSaleController,
+			costhandler.NewCostController,
 			middlewares.NewAuthMiddleware,
 			routes.NewRouteVisitor,
 			routes.NewRouteUser,
 			routes.NewRouteClient,
 			routes.NewRouteProduct,
 			routes.NewRouteService,
+			routes.NewFinancialChatRoutes,
+			routes.NewRouteSale,
+			routes.NewRouteCost,
 		),
 		fx.Invoke(NewGinApiStart),
 	)

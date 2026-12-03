@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
 import api from '../../Service/api';
+import {
+    UserCircleIcon, StarIcon, AtSymbolIcon, MoonIcon, LockClosedIcon, KeyIcon,
+    ArrowPathIcon, RocketLaunchIcon, CheckCircleIcon, ExclamationTriangleIcon,
+} from '@heroicons/react/24/outline';
 
 function Form() {
     const [formData, setFormData] = useState({
@@ -55,7 +59,7 @@ function Form() {
                 {/* Campo Nick */}
                 <div className="space-y-2">
                     <label className="flex items-center text-sm font-medium text-gray-300">
-                        <i className="fas fa-user-circle mr-2 text-purple-400"></i>
+                        <UserCircleIcon className="size-4 mr-2 text-purple-400" />
                         Nome Completo
                     </label>
                     <div className="relative">
@@ -69,7 +73,7 @@ function Form() {
                             placeholder="Ex: Maria Santos"
                         />
                         <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <i className="fas fa-star text-purple-400 text-xs"></i>
+                            <StarIcon className="size-3.5 text-purple-400" />
                         </div>
                     </div>
                 </div>
@@ -77,7 +81,7 @@ function Form() {
                 {/* Campo Username */}
                 <div className="space-y-2">
                     <label className="flex items-center text-sm font-medium text-gray-300">
-                        <i className="fas fa-at mr-2 text-purple-400"></i>
+                        <AtSymbolIcon className="size-4 mr-2 text-purple-400" />
                         Username
                     </label>
                     <div className="relative">
@@ -91,7 +95,7 @@ function Form() {
                             placeholder="Ex: marias123"
                         />
                         <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <i className="fas fa-moon text-purple-400 text-xs"></i>
+                            <MoonIcon className="size-3.5 text-purple-400" />
                         </div>
                     </div>
                 </div>
@@ -99,7 +103,7 @@ function Form() {
                 {/* Campo Password */}
                 <div className="space-y-2">
                     <label className="flex items-center text-sm font-medium text-gray-300">
-                        <i className="fas fa-lock mr-2 text-purple-400"></i>
+                        <LockClosedIcon className="size-4 mr-2 text-purple-400" />
                         Senha
                     </label>
                     <div className="relative">
@@ -113,7 +117,7 @@ function Form() {
                             placeholder="Digite sua senha"
                         />
                         <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                            <i className="fas fa-key text-purple-400 text-xs"></i>
+                            <KeyIcon className="size-3.5 text-purple-400" />
                         </div>
                     </div>
                 </div>
@@ -126,12 +130,12 @@ function Form() {
                 >
                     {loading ? (
                         <div className="flex items-center justify-center">
-                            <i className="fas fa-spinner fa-spin mr-2"></i>
+                            <ArrowPathIcon className="size-4 mr-2 animate-spin" />
                             Cadastrando...
                         </div>
                     ) : (
                         <div className="flex items-center justify-center">
-                            <i className="fas fa-rocket mr-2"></i>
+                            <RocketLaunchIcon className="size-4 mr-2" />
                             Cadastrar Usuário
                         </div>
                     )}
@@ -144,8 +148,9 @@ function Form() {
                         : 'bg-red-900/30 border-red-500 text-red-400'
                         }`}>
                         <div className="flex items-center">
-                            <i className={`fas ${message.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'
-                                } mr-2`}></i>
+                            {message.includes('sucesso')
+                                ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                                : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                             {message}
                         </div>
                     </div>

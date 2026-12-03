@@ -30,7 +30,9 @@ services:
       - ./crm/public:/app/public  # ✅ Apenas public se necessário
       # - /app/node_modules  # ✅ Já está protegido pelo contexto
     environment:
+      - HOST=0.0.0.0
       - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
       - REACT_APP_API_URL=http://localhost:8080
       - WDS_SOCKET_PORT=0
     stdin_open: true  # ✅ Mantém STDIN aberto

@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import api from '../../Service/api';
 import { useParams } from 'react-router-dom';
+import {
+    UserCircleIcon, StarIcon, AtSymbolIcon, MoonIcon, PowerIcon,
+    ArrowPathIcon, RocketLaunchIcon, CheckCircleIcon, ExclamationTriangleIcon,
+} from '@heroicons/react/24/outline';
 
 function FormEdit() {
     const params = useParams();
@@ -75,7 +79,7 @@ function FormEdit() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-2">
                         <label className="flex items-center text-sm font-medium text-gray-300">
-                            <i className="fas fa-user-circle mr-2 text-purple-400"></i>
+                            <UserCircleIcon className="size-4 mr-2 text-purple-400" />
                             Nome Completo
                         </label>
                         <div className="relative">
@@ -89,7 +93,7 @@ function FormEdit() {
                                 placeholder={formData.nick}
                             />
                             <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                                <i className="fas fa-star text-purple-400 text-xs"></i>
+                                <StarIcon className="size-3.5 text-purple-400" />
                             </div>
                         </div>
                     </div>
@@ -97,7 +101,7 @@ function FormEdit() {
                     {/* Campo Username */}
                     <div className="space-y-2">
                         <label className="flex items-center text-sm font-medium text-gray-300">
-                            <i className="fas fa-at mr-2 text-purple-400"></i>
+                            <AtSymbolIcon className="size-4 mr-2 text-purple-400" />
                             Username
                         </label>
                         <div className="relative">
@@ -112,14 +116,13 @@ function FormEdit() {
                                 placeholder={formData.username}
                             />
                             <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                                <i className="fas fa-moon text-purple-400 text-xs"></i>
+                                <MoonIcon className="size-3.5 text-purple-400" />
                             </div>
                         </div>
                     </div>
                     <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-purple-500/20">
                         <div className="flex items-center space-x-3">
-                            <i className={`fas fa-power-off text-lg ${formData.activated === 1 ? 'text-green-400' : 'text-gray-500'
-                                }`}></i>
+                            <PowerIcon className={`size-5 ${formData.activated === 1 ? 'text-green-400' : 'text-gray-500'}`} />
                             <div>
                                 <span className="font-medium text-gray-300">Conta ativa</span>
                                 <p className="text-sm text-gray-500">Usuário poderá acessar imediatamente</p>
@@ -145,12 +148,12 @@ function FormEdit() {
                     >
                         {loading ? (
                             <div className="flex items-center justify-center">
-                                <i className="fas fa-spinner fa-spin mr-2"></i>
+                                <ArrowPathIcon className="size-4 mr-2 animate-spin" />
                                 Atualizando...
                             </div>
                         ) : (
                             <div className="flex items-center justify-center">
-                                <i className="fas fa-rocket mr-2"></i>
+                                <RocketLaunchIcon className="size-4 mr-2" />
                                 Atualizar Usuário
                             </div>
                         )}
@@ -163,8 +166,9 @@ function FormEdit() {
                             : 'bg-red-900/30 border-red-500 text-red-400'
                             }`}>
                             <div className="flex items-center">
-                                <i className={`fas ${message.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'
-                                    } mr-2`}></i>
+                                {message.includes('sucesso')
+                                    ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                                    : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                                 {message}
                             </div>
                         </div>

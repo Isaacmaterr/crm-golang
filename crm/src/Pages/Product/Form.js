@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 import api from '../../Service/api';
+import {
+    CubeIcon, TagIcon, CurrencyDollarIcon, ReceiptPercentIcon, ArchiveBoxIcon,
+    ExclamationCircleIcon, BeakerIcon, SwatchIcon, TruckIcon, CalendarIcon,
+    Bars3BottomLeftIcon, PowerIcon, ArrowPathIcon, RocketLaunchIcon,
+    CheckCircleIcon, ExclamationTriangleIcon,
+} from '@heroicons/react/24/outline';
 
 const CATEGORIES = ['Hair', 'Skin', 'Nail', 'Makeup', 'Others'];
 const UNITS = ['unit', 'ml', 'g', 'kg', 'l'];
@@ -67,7 +73,7 @@ function ProductForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-box mr-2 text-purple-400"></i>
+                        <CubeIcon className="size-4 mr-2 text-purple-400" />
                         Nome *
                     </label>
                     <input type="text" name="name" value={formData.name} onChange={handleChange} required className={inputClass} placeholder="Ex: Shampoo Hidratante" />
@@ -75,7 +81,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-tags mr-2 text-purple-400"></i>
+                        <TagIcon className="size-4 mr-2 text-purple-400" />
                         Categoria *
                     </label>
                     <select name="category" value={formData.category} onChange={handleChange} required className={inputClass}>
@@ -86,7 +92,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-dollar-sign mr-2 text-purple-400"></i>
+                        <CurrencyDollarIcon className="size-4 mr-2 text-purple-400" />
                         Custo Unitário *
                     </label>
                     <input type="number" step="0.01" name="unit_cost" value={formData.unit_cost} onChange={handleChange} required className={inputClass} placeholder="0.00" />
@@ -94,7 +100,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-dollar-sign mr-2 text-purple-400"></i>
+                        <CurrencyDollarIcon className="size-4 mr-2 text-purple-400" />
                         Preço de Venda
                     </label>
                     <input type="number" step="0.01" name="sale_price" value={formData.sale_price} onChange={handleChange} className={inputClass} placeholder="0.00" />
@@ -102,7 +108,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-percent mr-2 text-purple-400"></i>
+                        <ReceiptPercentIcon className="size-4 mr-2 text-purple-400" />
                         Margem de Lucro (%)
                     </label>
                     <input type="number" step="0.01" name="profit_margin" value={formData.profit_margin} onChange={handleChange} className={inputClass} placeholder="0.00" />
@@ -110,7 +116,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-cubes mr-2 text-purple-400"></i>
+                        <ArchiveBoxIcon className="size-4 mr-2 text-purple-400" />
                         Estoque
                     </label>
                     <input type="number" step="0.01" name="stock_quantity" value={formData.stock_quantity} onChange={handleChange} className={inputClass} placeholder="0" />
@@ -118,7 +124,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-exclamation-circle mr-2 text-purple-400"></i>
+                        <ExclamationCircleIcon className="size-4 mr-2 text-purple-400" />
                         Estoque Mínimo
                     </label>
                     <input type="number" step="0.01" name="minimum_quantity" value={formData.minimum_quantity} onChange={handleChange} className={inputClass} placeholder="0" />
@@ -126,7 +132,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-ruler mr-2 text-purple-400"></i>
+                        <BeakerIcon className="size-4 mr-2 text-purple-400" />
                         Unidade de Medida
                     </label>
                     <select name="unit_of_measure" value={formData.unit_of_measure} onChange={handleChange} className={inputClass}>
@@ -137,7 +143,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-industry mr-2 text-purple-400"></i>
+                        <SwatchIcon className="size-4 mr-2 text-purple-400" />
                         Marca
                     </label>
                     <input type="text" name="brand" value={formData.brand} onChange={handleChange} className={inputClass} placeholder="Ex: L'Oréal" />
@@ -145,7 +151,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-truck mr-2 text-purple-400"></i>
+                        <TruckIcon className="size-4 mr-2 text-purple-400" />
                         Fornecedor
                     </label>
                     <input type="text" name="supplier" value={formData.supplier} onChange={handleChange} className={inputClass} placeholder="Ex: Distribuidora ABC" />
@@ -153,7 +159,7 @@ function ProductForm() {
 
                 <div className="space-y-2">
                     <label className={labelClass}>
-                        <i className="fas fa-calendar mr-2 text-purple-400"></i>
+                        <CalendarIcon className="size-4 mr-2 text-purple-400" />
                         Data de Validade
                     </label>
                     <input type="date" name="expiry_date" value={formData.expiry_date} onChange={handleChange} className={inputClass} />
@@ -162,7 +168,7 @@ function ProductForm() {
 
             <div className="space-y-2">
                 <label className={labelClass}>
-                    <i className="fas fa-align-left mr-2 text-purple-400"></i>
+                    <Bars3BottomLeftIcon className="size-4 mr-2 text-purple-400" />
                     Descrição
                 </label>
                 <textarea name="description" value={formData.description} onChange={handleChange} rows={3} className={inputClass} placeholder="Descrição do produto..." />
@@ -170,7 +176,7 @@ function ProductForm() {
 
             <div className="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg border border-purple-500/20">
                 <div className="flex items-center space-x-3">
-                    <i className={`fas fa-power-off text-lg ${formData.active ? 'text-green-400' : 'text-gray-500'}`}></i>
+                    <PowerIcon className={`size-5 ${formData.active ? 'text-green-400' : 'text-gray-500'}`} />
                     <span className="font-medium text-gray-300">Produto ativo</span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
@@ -181,16 +187,18 @@ function ProductForm() {
 
             <button type="submit" disabled={loading} className="w-full py-3 px-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed">
                 {loading ? (
-                    <div className="flex items-center justify-center"><i className="fas fa-spinner fa-spin mr-2"></i>Cadastrando...</div>
+                    <div className="flex items-center justify-center"><ArrowPathIcon className="size-4 mr-2 animate-spin" />Cadastrando...</div>
                 ) : (
-                    <div className="flex items-center justify-center"><i className="fas fa-rocket mr-2"></i>Cadastrar Produto</div>
+                    <div className="flex items-center justify-center"><RocketLaunchIcon className="size-4 mr-2" />Cadastrar Produto</div>
                 )}
             </button>
 
             {message && (
                 <div className={`p-4 rounded-lg border ${message.includes('sucesso') ? 'bg-green-900/30 border-green-500 text-green-400' : 'bg-red-900/30 border-red-500 text-red-400'}`}>
                     <div className="flex items-center">
-                        <i className={`fas ${message.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2`}></i>
+                        {message.includes('sucesso')
+                            ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                            : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                         {message}
                     </div>
                 </div>

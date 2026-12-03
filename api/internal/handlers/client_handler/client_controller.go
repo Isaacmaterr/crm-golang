@@ -72,16 +72,16 @@ func (c *ClientController) CreateClient(ctx *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Security     BearerAuth
-// @Param        body body validations.UserList true "Paginação"
+// @Param        body body validations.ListByName true "Paginação e filtro opcional por nome"
 // @Success      200 {object} map[string]interface{}
 // @Router       /logado/client/list [post]
 func (c *ClientController) ListClients(ctx *gin.Context) {
-	var validation validations.UserList
+	var validation validations.ListByName
 	var clients []models.Client
 
 	ctx.ShouldBindJSON(&validation)
 
-	rows, total, err := c.clientRepo.List(validation.Page, validation.PageSize)
+	rows, total, err := c.clientRepo.List(validation.Page, validation.PageSize, validation.Name)
 	if err != nil {
 		c.logger.Error(err.Error())
 		ctx.JSON(http.StatusInternalServerError, gin.H{

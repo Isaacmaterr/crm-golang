@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import api from '../../Service/api';
+import { UserIcon, EnvelopeIcon, PhoneIcon, ArrowPathIcon, RocketLaunchIcon, CheckCircleIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 
 function ClientForm() {
     const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
@@ -34,7 +35,7 @@ function ClientForm() {
         <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-gray-300">
-                    <i className="fas fa-user mr-2 text-purple-400"></i>
+                    <UserIcon className="size-4 mr-2 text-purple-400" />
                     Nome
                 </label>
                 <div className="relative">
@@ -52,7 +53,7 @@ function ClientForm() {
 
             <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-gray-300">
-                    <i className="fas fa-envelope mr-2 text-purple-400"></i>
+                    <EnvelopeIcon className="size-4 mr-2 text-purple-400" />
                     Email
                 </label>
                 <input
@@ -67,7 +68,7 @@ function ClientForm() {
 
             <div className="space-y-2">
                 <label className="flex items-center text-sm font-medium text-gray-300">
-                    <i className="fas fa-phone mr-2 text-purple-400"></i>
+                    <PhoneIcon className="size-4 mr-2 text-purple-400" />
                     Telefone
                 </label>
                 <input
@@ -87,12 +88,12 @@ function ClientForm() {
             >
                 {loading ? (
                     <div className="flex items-center justify-center">
-                        <i className="fas fa-spinner fa-spin mr-2"></i>
+                        <ArrowPathIcon className="size-4 mr-2 animate-spin" />
                         Cadastrando...
                     </div>
                 ) : (
                     <div className="flex items-center justify-center">
-                        <i className="fas fa-rocket mr-2"></i>
+                        <RocketLaunchIcon className="size-4 mr-2" />
                         Cadastrar Cliente
                     </div>
                 )}
@@ -104,7 +105,9 @@ function ClientForm() {
                     : 'bg-red-900/30 border-red-500 text-red-400'
                     }`}>
                     <div className="flex items-center">
-                        <i className={`fas ${message.includes('sucesso') ? 'fa-check-circle' : 'fa-exclamation-triangle'} mr-2`}></i>
+                        {message.includes('sucesso')
+                            ? <CheckCircleIcon className="size-4 mr-2 shrink-0" />
+                            : <ExclamationTriangleIcon className="size-4 mr-2 shrink-0" />}
                         {message}
                     </div>
                 </div>
