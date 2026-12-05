@@ -82,7 +82,8 @@ CREATE TABLE IF NOT EXISTS sales (
     completed_at DATETIME NULL,
     notes TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    stock_deducted_at DATETIME NULL,
     FOREIGN KEY (client_id) REFERENCES clients(id)
 );
 
@@ -131,6 +132,33 @@ CREATE TABLE IF NOT EXISTS appointments (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (client_id) REFERENCES clients(id),
     FOREIGN KEY (service_id) REFERENCES services(id)
+);
+
+-- Tabela de custos/despesas
+CREATE TABLE IF NOT EXISTS costs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    description VARCHAR(255) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50) NULL,
+    due_date DATE NOT NULL,
+    paid_at DATE NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    recurring BOOLEAN NOT NULL DEFAULT FALSE,
+    notes TEXT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL
+);
+
+-- Tabela de chaves de API por usuário (ex: integração com LLMs)
+CREATE TABLE IF NOT EXISTS user_api_keys (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    provider VARCHAR(50) NOT NULL DEFAULT 'anthropic',
+    encrypted_key TEXT NOT NULL,
+    created_at DATETIME NOT NULL,
+    updated_at DATETIME NOT NULL,
+    UNIQUE KEY uq_user_provider (user_id, provider)
 );
 
 -- Índices para melhor performance
